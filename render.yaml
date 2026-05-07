@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: n8n-free-instance
+    env: docker
+    plan: free
+    region: ohio # Change to your preferred region
+    healthCheckPath: /healthz
+    envVars:
+      - key: DB_TYPE
+        value: postgresdb
+      - key: N8N_BASIC_AUTH_ACTIVE
+        value: "true"
+      - key: N8N_PROTOCOL
+        value: https
+      - key: NODE_ENV
+        value: production
+      - key: N8N_EXECUTIONS_PROCESS
+        value: main # Recommended for low RAM environments
+      # The following should be added manually in Render Dashboard for security
+      # - DB_POSTGRESDB_HOST
+      # - DB_POSTGRESDB_DATABASE
+      # - DB_POSTGRESDB_USER
+      # - DB_POSTGRESDB_PASSWORD
+      # - N8N_ENCRYPTION_KEY
+      # - WEBHOOK_URL
